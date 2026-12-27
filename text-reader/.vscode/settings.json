@@ -1,0 +1,7 @@
+{
+  "python.defaultInterpreterPath": "C:\\Users\\summer\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "files.encoding": "utf-8",
+  "terminal.integrated.env.windows": {
+    "PYTHONIOENCODING": "utf-8"
+  }
+}
