@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阅笺 · 文本阅读器</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-theme="light">
+  <!-- 顶部工具栏 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="btn-toggle-side" title="折叠/展开侧栏">☰</button>
+      <div class="brand">
+        <span class="brand-mark">阅</span>
+        <span class="brand-name">阅笺</span>
+        <span class="brand-sub">Text Reader</span>
+      </div>
+      <span class="divider"></span>
+      <span class="current-title" id="current-title">未打开文档</span>
+    </div>
+
+    <div class="search-box" id="search-box">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search-input" placeholder="全文搜索（Ctrl+F）" autocomplete="off">
+      <span class="search-count" id="search-count"></span>
+      <button class="mini-btn" id="btn-prev-match" title="上一处">↑</button>
+      <button class="mini-btn" id="btn-next-match" title="下一处">↓</button>
+      <button class="mini-btn" id="btn-close-search" title="关闭">×</button>
+    </div>
+
+    <div class="topbar-right">
+      <div class="tool-group" title="字号">
+        <button class="mini-btn" id="btn-font-dec">A-</button>
+        <button class="mini-btn" id="btn-font-inc">A+</button>
+      </div>
+      <button class="mini-btn" id="btn-line-height" title="切换行距">行距</button>
+      <button class="mini-btn" id="btn-font-family" title="切换字体">字体</button>
+      <button class="mini-btn" id="btn-theme" title="切换主题">☀</button>
+      <button class="primary-btn" id="btn-upload-top">＋ 导入文档</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- 左侧栏 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="tabs">
+        <button class="tab active" data-tab="books">书架</button>
+        <button class="tab" data-tab="outline">目录</button>
+        <button class="tab" data-tab="bookmarks">书签</button>
+        <button class="tab" data-tab="notes">笔记</button>
+      </div>
+
+      <div class="tab-panel active" id="panel-books">
+        <div class="panel-actions">
+          <button class="action-btn" id="btn-upload-side">＋ 导入 TXT / MD / PDF</button>
+          <button class="action-btn ghost" id="btn-load-samples">载入示例</button>
+        </div>
+        <div class="book-list" id="book-list"></div>
+      </div>
+
+      <div class="tab-panel" id="panel-outline">
+        <div class="panel-hint">点击目录项快速跳转</div>
+        <div class="outline-list" id="outline-list"></div>
+      </div>
+
+      <div class="tab-panel" id="panel-bookmarks">
+        <div class="panel-hint">阅读时可点底部「加书签」</div>
+        <div class="item-list" id="bookmark-list"></div>
+      </div>
+
+      <div class="tab-panel" id="panel-notes">
+        <div class="note-editor">
+          <textarea id="note-input" placeholder="写一条关于当前位置的笔记…" rows="3"></textarea>
+          <button class="action-btn" id="btn-add-note">保存笔记</button>
+        </div>
+        <div class="item-list" id="note-list"></div>
+      </div>
+    </aside>
+
+    <!-- 主阅读区 -->
+    <main class="reader" id="reader">
+      <div class="reader-bar" id="reader-bar">
+        <div class="reader-meta" id="reader-meta">从左侧书架选择一本文档开始阅读</div>
+        <div class="pdf-nav hidden" id="pdf-nav">
+          <button class="mini-btn" id="btn-prev-page">‹ 上一页</button>
+          <span id="pdf-page-info">1 / 1</span>
+          <button class="mini-btn" id="btn-next-page">下一页 ›</button>
+        </div>
+      </div>
+
+      <div class="reader-scroll" id="reader-scroll">
+        <div class="reader-content" id="reader-content">
+          <div class="empty-state" id="empty-state">
+            <div class="empty-logo">阅</div>
+            <h1>欢迎使用「阅笺」</h1>
+            <p>支持 TXT、Markdown、PDF 三种格式，提供目录导航、全文搜索、书签、笔记与阅读进度记忆。</p>
+            <div class="empty-actions">
+              <button class="primary-btn lg" id="btn-upload-empty">导入本地文档</button>
+              <button class="action-btn lg" id="btn-samples-empty">载入示例文档</button>
+            </div>
+            <div class="feature-grid">
+              <div><b>三格式</b><span>TXT / Markdown / PDF</span></div>
+              <div><b>三主题</b><span>纸白 / 护眼 / 夜间</span></div>
+              <div><b>全文检索</b><span>高亮与结果跳转</span></div>
+              <div><b>本地持久化</b><span>进度 · 书签 · 笔记</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="statusbar" id="statusbar">
+        <div class="status-left">
+          <span id="status-progress">进度 0%</span>
+          <span class="dot">·</span>
+          <span id="status-pos">0 字</span>
+        </div>
+        <div class="status-right">
+          <button class="mini-btn" id="btn-add-bookmark">☆ 加书签</button>
+          <span class="progress-track"><span class="progress-fill" id="progress-fill"></span></span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 搜索结果抽屉 -->
+  <div class="search-drawer hidden" id="search-drawer">
+    <div class="drawer-head">
+      <span id="drawer-title">搜索结果</span>
+      <button class="mini-btn" id="btn-close-drawer">×</button>
+    </div>
+    <div class="drawer-list" id="search-results"></div>
+  </div>
+
+  <input type="file" id="file-input" accept=".txt,.md,.markdown,.pdf" hidden>
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
