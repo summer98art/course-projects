@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图书馆智能助手</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">📚</div>
+      <div>
+        <div class="brand-title">图书馆智能助手</div>
+        <div class="brand-sub">Library AI Assistant</div>
+      </div>
+    </div>
+    <div class="side-section">
+      <div class="side-label">我能回答</div>
+      <div id="capList" class="cap-list"></div>
+    </div>
+    <div class="side-foot">
+      <div class="tech-tag">Flask + SQLite</div>
+      <div class="foot-note">后端 API · 原生前端</div>
+    </div>
+  </aside>
+
+  <!-- 主聊天区 -->
+  <main class="chat">
+    <header class="chat-head">
+      <div>
+        <div class="chat-title">智能问答</div>
+        <div class="chat-status"><span class="dot"></span><span id="statusText">服务连接中...</span></div>
+      </div>
+      <button id="clearBtn" class="clear-btn">清空对话</button>
+    </header>
+
+    <div id="messages" class="messages">
+      <div class="welcome">
+        <div class="welcome-icon">🤖</div>
+        <div class="welcome-title">你好，我是图书馆智能助手</div>
+        <div class="welcome-desc">用自然语言提问，我会自动查询数据库并给出答案。<br>试试点击左侧的问题，或在下方输入你的问题。</div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div class="quick-row" id="quickRow"></div>
+      <div class="input-box">
+        <input id="questionInput" type="text" placeholder="例如：馆藏有多少本书？" autocomplete="off">
+        <button id="sendBtn" class="send-btn">发送 ➤</button>
+      </div>
+      <div class="input-tip">按 Enter 发送 · 数据来自 SQLite 数据库真实查询</div>
+    </div>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
