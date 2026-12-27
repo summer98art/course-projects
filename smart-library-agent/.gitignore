@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.db-journal
+*.db-wal
+*.db-shm
+.edge_verify/
+.DS_Store
+Thumbs.db
