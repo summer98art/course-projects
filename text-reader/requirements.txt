@@ -1,0 +1,6 @@
+# 阅笺 · 文本阅读器依赖
+# 安装：pip install -r requirements.txt
+Flask>=3.0.0
+pypdf>=5.0.0
+# 仅用于重新生成示例 PDF（可选）
+reportlab>=4.0.0
