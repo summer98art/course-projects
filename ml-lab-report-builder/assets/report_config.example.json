@@ -1,0 +1,27 @@
+{
+  "course": "机器学习课程实验",
+  "title": "机器学习大作业实验报告",
+  "subtitle": "基于 UCI Adult 数据集的分类模型对比实验",
+  "author": "计算机1班 张三 202300000001",
+  "date": "2026年12月27日",
+  "results": "results/results.json",
+  "stats": "results/preprocess_stats.json",
+  "figures": ["figures"],
+  "figure_captions": {
+    "performance_bar.png": "各模型性能指标对比柱状图",
+    "learning_curves.png": "各模型学习曲线",
+    "training_dynamics.png": "模型训练动态过程",
+    "roc_curves.png": "各模型 ROC 曲线",
+    "confusion_matrices.png": "各模型混淆矩阵"
+  },
+  "code_files": [
+    "数据预处理|src/preprocess.py",
+    "模型训练与评估|src/train_models.py",
+    "图表生成|src/make_figures.py",
+    "报告生成|src/make_report.py"
+  ],
+  "output": "张三+202300000001+机器学习大作业.docx",
+  "dataset_desc": "实验采用 UCI Adult（人口收入）数据集，任务为二分类预测年收入是否超过 50K 美元。对问号缺失值按众数填充，对类别特征做独热编码，对数值特征做标准化，并按 8:2 分层划分训练集与验证集，测试集独立评估。",
+  "extra_sections": [],
+  "conclusion": []
+}
