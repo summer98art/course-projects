@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# SQLite 运行时临时文件
+*.db-journal
+*.db-wal
+*.db-shm
+
+# 编辑器与系统
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
+.edge_verify/
+*.log
+.DS_Store
+Thumbs.db
